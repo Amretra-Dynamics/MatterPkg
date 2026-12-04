@@ -19,7 +19,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const tmp = () => mkdtempSync(path.join(os.tmpdir(), 'tr-'));
 
 test('without a configured adapter the Megas transport is reported unavailable, never faked', async () => {
-  await assert.rejects(loadMegasTransport({ selfId: 'x' }, { adapterPath: undefined }), MegasAdapterUnavailable);
+  await assert.rejects(loadMegasTransport({ selfId: 'x' }, { adapterPath: '' }), MegasAdapterUnavailable);
 });
 
 test('an adapter module must export createMegasTransport', async () => {
