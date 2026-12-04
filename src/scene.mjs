@@ -36,6 +36,7 @@ CREATE TABLE IF NOT EXISTS commands (
   robotId      TEXT NOT NULL,
   workerId     TEXT,
   destination  TEXT NOT NULL,
+  fromLocation TEXT,
   state        TEXT NOT NULL,
   reason       TEXT,
   acceptedAt   TEXT NOT NULL,
@@ -149,7 +150,7 @@ function applyCommand(scene, cmdRow) {
     return { state: 'duplicate', reason: 'operation-already-committed', commandId: cmdRow.id };
   }
   if (cmdRow.generation < block.fenceGeneration) return refuse('stale-generation');
-  if (block.location !== block.sourceLocation) return refuse('not-at-source');
+  if (block.location !== (cmdRow.fromLocation ?? block.sourceLocation)) return refuse('not-at-source');
   const at = nowIso();
   db.prepare('UPDATE blocks SET location = ?, fenceGeneration = ?, fenceOwner = ? WHERE objectId = ?')
     .run(cmdRow.destination, Math.max(block.fenceGeneration, cmdRow.generation), cmdRow.robotId, cmdRow.objectId);
@@ -167,7 +168,7 @@ function applyCommand(scene, cmdRow) {
  *
  * @param {object} scene
  * @param {{ objectId: string, operationKey: string, generation: number, robotId: string,
- *           workerId?: string, destination: string }} cmd
+ *           workerId?: string, destination: string, fromLocation?: string }} cmd
  * @param {{ execute?: boolean }} [options]
  * @returns {{ state: 'accepted'|'committed'|'refused'|'duplicate', reason?: string, commandId: number }}
  */
@@ -175,9 +176,9 @@ export function submitCommand(scene, cmd, { execute = true } = {}) {
   requireOnline(scene);
   const run = scene.db.transaction(() => {
     const info = scene.db.prepare(`
-      INSERT INTO commands (objectId, operationKey, generation, robotId, workerId, destination, state, acceptedAt)
-      VALUES (?, ?, ?, ?, ?, ?, 'accepted', ?)`)
-      .run(cmd.objectId, cmd.operationKey, cmd.generation, cmd.robotId, cmd.workerId ?? null, cmd.destination, nowIso());
+      INSERT INTO commands (objectId, operationKey, generation, robotId, workerId, destination, fromLocation, state, acceptedAt)
+      VALUES (?, ?, ?, ?, ?, ?, ?, 'accepted', ?)`)
+      .run(cmd.objectId, cmd.operationKey, cmd.generation, cmd.robotId, cmd.workerId ?? null, cmd.destination, cmd.fromLocation ?? null, nowIso());
     const row = scene.db.prepare('SELECT * FROM commands WHERE id = ?').get(Number(info.lastInsertRowid));
     const block = scene.db.prepare('SELECT * FROM blocks WHERE objectId = ?').get(cmd.objectId);
     if (block && cmd.generation < block.fenceGeneration) {
@@ -222,7 +223,7 @@ export function executeAccepted(scene, { objectId } = {}) {
  *         | { status: 'generation-superseded', fenceGeneration: number }}
  * @throws {SceneError} 'scene-offline' or 'fence-unavailable'
  */
-export function fenceObject(scene, { objectId, toGeneration, robotId }) {
+export function fenceObject(scene, { objectId, toGeneration, robotId, operationKey = null }) {
   requireOnline(scene);
   if (!getMeta(scene, 'fenceSupported', true)) {
     throw new SceneError('fence-unavailable', 'Device offers no execution fence for this resource.');
@@ -230,7 +231,9 @@ export function fenceObject(scene, { objectId, toGeneration, robotId }) {
   const run = scene.db.transaction(() => {
     const block = scene.db.prepare('SELECT * FROM blocks WHERE objectId = ?').get(objectId);
     if (!block) throw new SceneError('unknown-object', `No block ${objectId} in the scene.`);
-    const effect = scene.db.prepare('SELECT * FROM effects WHERE objectId = ? ORDER BY id LIMIT 1').get(objectId);
+    const effect = scene.db.prepare(
+      'SELECT * FROM effects WHERE objectId = ? AND (? IS NULL OR operationKey = ?) ORDER BY id LIMIT 1')
+      .get(objectId, operationKey, operationKey);
     if (effect) return { status: 'effect-already-committed', effect };
     if (toGeneration <= block.fenceGeneration) {
       return { status: 'generation-superseded', fenceGeneration: block.fenceGeneration };

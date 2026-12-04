@@ -20,20 +20,26 @@ import { openScene, closeScene, seedScene, sceneState, setSceneMode, executeAcce
 import { openStore, closeStore } from './store.mjs';
 import { robotSnapshot } from './status.mjs';
 import { OperatorConsole } from './operator.mjs';
+import { loadMegasTransport } from './adapters/megas.mjs';
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 export const DEFAULT_ROBOTS = {
   'inspect-arm':   { robotType: 'inspect-camera', maxMassG: 500, toolId: 'camera', roles: ['inspect'] },
-  'bench-gripper': { robotType: 'bench-gripper', maxMassG: 250, toolId: 'parallel-gripper', roles: ['place'] },
-  'slide-table':   { robotType: 'slide-table', maxMassG: 120, toolId: 'slide-plate', roles: ['place'] },
+  'bench-gripper': { robotType: 'bench-gripper', maxMassG: 250, toolId: 'parallel-gripper', roles: ['place'], pads: ['T', 'P'] },
+  'slide-table':   { robotType: 'slide-table', maxMassG: 120, toolId: 'slide-plate', roles: ['place'], pads: ['P', 'B'] },
 };
 
 export const DEFAULT_ROLES = { inspector: 'inspect-arm', primary: 'bench-gripper', backup: 'slide-table' };
 
 export class Workcell {
   /** @param {{ root?: string, robots?: object }} [options] */
-  constructor({ root, robots = DEFAULT_ROBOTS } = {}) {
+  constructor({ root, robots = DEFAULT_ROBOTS, transport = 'local', runId = null } = {}) {
+    this.transport = transport;
+    // Live mailbox hops take seconds; every wait scales with the transport.
+    this.timeScale = transport === 'megas' ? 8 : 1;
+    this.runId = runId;
+    if (runId) process.env.MATTERPKG_RUN_ID = runId; // the console runs in this process and must share the namespace
     this.root = root ?? mkdtempSync(path.join(os.tmpdir(), 'mpkg-'));
     this.robots = robots;
     this.children = new Map();
@@ -81,23 +87,26 @@ export class Workcell {
   }
 
   /** Start one robot as its own process. Resolves with its identity once it is accepting messages. */
-  async startRobot(robotId, { faults = {}, recoveryTimeoutMs = 0, observeTimeoutMs = 2000 } = {}) {
+  async startRobot(robotId, { faults = {}, recoveryTimeoutMs = 0, observeTimeoutMs = 2000, toolId = null, pads = null } = {}) {
     if (this.children.has(robotId)) throw new Error(`${robotId} already running`);
     const spec = this.robots[robotId];
     const cfg = {
-      robotId, robotType: spec.robotType, maxMassG: spec.maxMassG, toolId: spec.toolId,
+      robotId, robotType: spec.robotType, maxMassG: spec.maxMassG, toolId: toolId ?? spec.toolId,
+      pads: pads ?? spec.pads ?? [],
       stateRoot: this.stateRoot(robotId), scenePath: this.scenePath, socketPath: this.socketPath(robotId),
       packages: this.installPackages(robotId), faults, recoveryTimeoutMs, observeTimeoutMs,
+      transport: this.transport,
     };
     const child = spawn(process.execPath, [path.join(repoRoot, 'scripts', 'robot-node.mjs'), JSON.stringify(cfg)],
-      { stdio: ['ignore', 'pipe', 'pipe'], cwd: repoRoot });
+      { stdio: ['ignore', 'pipe', 'pipe'], cwd: repoRoot,
+        env: { ...process.env, ...(this.runId ? { MATTERPKG_RUN_ID: this.runId } : {}) } });
     const entry = { child, stderr: '', exited: false, exitCode: null };
     child.stderr.on('data', d => { entry.stderr += d; });
     child.on('exit', code => { entry.exited = true; entry.exitCode = code; });
     this.children.set(robotId, entry);
     const identity = await new Promise((resolve, reject) => {
       let buf = '';
-      const timer = setTimeout(() => reject(new Error(`${robotId} did not start: ${entry.stderr}`)), 8000);
+      const timer = setTimeout(() => reject(new Error(`${robotId} did not start: ${entry.stderr}`)), 30_000);
       child.stdout.on('data', d => {
         buf += d;
         const m = buf.match(/READY (.*)\n/);
@@ -129,7 +138,11 @@ export class Workcell {
   }
 
   async startOperator() {
-    this.operator = new OperatorConsole({ socketPath: this.socketPath('operator'), peers: this.peerMap() });
+    const transport = this.transport === 'megas'
+      ? await loadMegasTransport({ selfId: 'operator', peers: this.peerMap() })
+      : null;
+    this.operator = new OperatorConsole({ socketPath: this.socketPath('operator'), peers: this.peerMap(), transport,
+      requestTimeoutMs: 10_000 * this.timeScale });
     await this.operator.start();
     return this.operator;
   }
@@ -141,6 +154,7 @@ export class Workcell {
 
   /** Poll until `fn()` is truthy. */
   async waitFor(fn, { timeoutMs = 10_000, intervalMs = 50, label = 'condition' } = {}) {
+    timeoutMs *= this.timeScale;
     const start = Date.now();
     for (;;) {
       const v = await fn();

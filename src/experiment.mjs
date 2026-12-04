@@ -20,9 +20,9 @@ export function orderFor(blocks, roles = DEFAULT_ROLES) {
 }
 
 /** Block 1 sorted by the two-robot team; returns the saved checkpoint name. */
-export async function buildCheckpoint(wc, { block2MassG = 100 } = {}) {
+export async function buildCheckpoint(wc, { block2MassG = 100, observeTimeoutMs = 2000 } = {}) {
   wc.seed([{ objectId: 'block-1', massG: 100 }, { objectId: 'block-2', massG: block2MassG }]);
-  for (const id of ['inspect-arm', 'bench-gripper', 'slide-table']) await wc.startRobot(id);
+  for (const id of ['inspect-arm', 'bench-gripper', 'slide-table']) await wc.startRobot(id, { observeTimeoutMs });
   const op = await wc.startOperator();
   const acks = await op.startMission(orderFor([{ objectId: 'block-1', massG: 100 }]), Object.keys(wc.robots));
   await wc.waitFor(() => wc.readRobot('bench-gripper', MISSION_ID)?.receipts.length === 1, { label: 'block-1 receipt' });
@@ -42,16 +42,16 @@ export async function buildCheckpoint(wc, { block2MassG = 100 } = {}) {
 export async function runBlock2(wc, variant = {}) {
   const { interrupt = 'after-accept', massG = 100, fenceSupported = true, inspectorUp = true,
           staleObservationMs = 0, recoveryTimeoutMs = 1200, recoverVia = (inspectorUp && !variant.restartBackup) ? 'watchdog' : 'operator',
-          restartBackup = false, drainAfter = false } = variant;
+          restartBackup = false, drainAfter = false, observeTimeoutMs = 1000 } = variant;
   wc.restore('after-block-1');
   wc.withScene(s => setBlockMass(s, 'block-2', massG));
   wc.setSceneMode({ fenceSupported, online: true });
 
   const inspectorFaults = staleObservationMs ? { staleObservationMs } : {};
-  await wc.startRobot('inspect-arm', { faults: inspectorFaults });
-  await wc.startRobot('slide-table', { recoveryTimeoutMs: recoverVia === 'watchdog' ? recoveryTimeoutMs : 0, observeTimeoutMs: 1000 });
+  await wc.startRobot('inspect-arm', { faults: inspectorFaults, observeTimeoutMs });
+  await wc.startRobot('slide-table', { recoveryTimeoutMs: recoverVia === 'watchdog' ? recoveryTimeoutMs : 0, observeTimeoutMs });
   const primaryFaults = interrupt ? { interrupt: { objectId: 'block-2', point: interrupt } } : {};
-  await wc.startRobot('bench-gripper', { faults: primaryFaults });
+  await wc.startRobot('bench-gripper', { faults: primaryFaults, observeTimeoutMs });
 
   const op = await wc.startOperator();
   const order = orderFor([{ objectId: 'block-1', massG: 100 }, { objectId: 'block-2', massG }]);
@@ -67,7 +67,7 @@ export async function runBlock2(wc, variant = {}) {
     if (restartBackup) {
       // Full process exit and restart of the backup: it must recover from its own stored evidence.
       await wc.stopRobot('slide-table');
-      await wc.startRobot('slide-table', { observeTimeoutMs: 1000 });
+      await wc.startRobot('slide-table', { observeTimeoutMs });
     }
     if (recoverVia === 'operator') {
       const consoleAgain = await wc.startOperator();

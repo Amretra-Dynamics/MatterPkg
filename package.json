@@ -7,7 +7,11 @@
   "scripts": {
     "test": "node --test test/*.test.mjs",
     "evaluate": "node scripts/evaluate.mjs",
-    "serve": "python3 -m http.server --bind 127.0.0.1 8000"
+    "serve": "python3 -m http.server --bind 127.0.0.1 8000",
+    "build:native": "make -C packages/inspect && make -C packages/place && node scripts/pin-package.mjs packages/inspect packages/place",
+    "demo": "node scripts/frankenstein-demo.mjs",
+    "demo:live": "node scripts/live-megas-handoff.mjs",
+    "status": "node scripts/operator-view.mjs"
   },
   "engines": {
     "node": ">=22"

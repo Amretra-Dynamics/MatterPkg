@@ -10,7 +10,8 @@ import { LocalSocketTransport } from './adapters/transport.mjs';
 
 export class OperatorConsole {
   /** @param {{ operatorId?: string, socketPath: string, peers: Record<string,string>, transport?: object }} options */
-  constructor({ operatorId = 'operator', socketPath, peers = {}, transport = null }) {
+  constructor({ operatorId = 'operator', socketPath, peers = {}, transport = null, requestTimeoutMs = 10_000 }) {
+    this.requestTimeoutMs = requestTimeoutMs;
     this.operatorId = operatorId;
     this.peers = peers;
     this.transport = transport ?? new LocalSocketTransport({ selfId: operatorId, socketPath, peers });
@@ -32,7 +33,7 @@ export class OperatorConsole {
   }
 
   /** Send one message and wait for the reply correlated to it. Resolves null on timeout or send failure. */
-  async request(to, type, missionId, payload, { timeoutMs = 10_000 } = {}) {
+  async request(to, type, missionId, payload, { timeoutMs = this.requestTimeoutMs } = {}) {
     const id = randomUUID();
     const message = { id, type, from: this.operatorId, to, missionId, correlationId: null, payload,
       sentAt: new Date().toISOString(), sender: { robotId: null, operatorId: this.operatorId,

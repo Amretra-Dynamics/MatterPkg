@@ -25,11 +25,12 @@ import { randomUUID } from 'node:crypto';
 
 import {
   openStore, closeStore, upsertObject, claimObject, recordObservation, recordPlacement, recordReceipt,
-  recordWorkOrder, getWorkOrder, listWorkOrders, recordPeerEvent, recordDecision, recordPeerClaim, getObjectRow,
+  recordWorkOrder, getWorkOrder, listWorkOrders, recordPeerEvent, recordDecision, recordPeerClaim, getObjectRow, getReceipt,
   getLatestReceipt, recordObservationRequest,
 } from './store.mjs';
 import { robotSnapshot } from './status.mjs';
 import { logicalOperationKey } from './mission.mjs';
+import { checkRoute } from './route.mjs';
 import { launch, loadPackage, verifyPackageArtifact } from './launcher.mjs';
 import { sendObserveRequest, sendPlaceRequest } from './exchange.mjs';
 import { admitPlacement } from './admission.mjs';
@@ -82,6 +83,7 @@ export class RobotRuntime {
     this.pending = new Map();
     this.watchdogs = new Map();
     this.recovering = new Set();
+    this.routing = new Set();
     this.dead = false;
     this.missions = new Map();
     mkdirSync(cfg.stateRoot, { recursive: true });
@@ -216,6 +218,12 @@ export class RobotRuntime {
       upsertObject(this.store, { objectId: b.objectId, missionId: order.missionId, goalRevision: order.goalRevision, massG: b.massG });
     }
     await this.send(msg.from, 'work-order-ack', order.missionId, { goalRevision: order.goalRevision }, { correlationId: msg.id });
+    if (order.route) {
+      this.#advanceRoute(order).catch(err => recordPeerEvent(this.store, {
+        missionId: order.missionId, direction: 'local', type: 'route-error', transport: this.transport.label,
+        envelope: { error: err.message } }));
+      return;
+    }
     if (order.roles?.primary === this.robot.robotId) {
       this.runMission(order).catch(err => recordPeerEvent(this.store, {
         missionId: order.missionId, direction: 'local', type: 'mission-error', transport: this.transport.label,
@@ -266,6 +274,12 @@ export class RobotRuntime {
     });
     const key = `${msg.missionId}/${r.objectId}`;
     if (this.watchdogs.has(key)) { clearTimeout(this.watchdogs.get(key)); this.watchdogs.delete(key); }
+    const order = this.#orderFor(msg.missionId);
+    if (order?.route && r.legId) {
+      this.#advanceRoute(order).catch(err => recordPeerEvent(this.store, {
+        missionId: msg.missionId, direction: 'local', type: 'route-error', transport: this.transport.label,
+        envelope: { error: err.message } }));
+    }
   }
 
   async #onRecoverRequest(msg) {
@@ -346,6 +360,7 @@ export class RobotRuntime {
     const observation = {
       objectId, missionId, goalRevision,
       location: sensed.location, sourceLocation: sensed.sourceLocation, massG: sensed.massG,
+      fenceGeneration: sensed.fenceGeneration,
       color: response.color, binChoice: response.binChoice, frameRevision: response.frameRevision,
       observedAt, sensor: sensed.sensor, observer: { robotId: this.robot.robotId, workerId: app.workerId },
       app, transport: this.transport.label,
@@ -472,6 +487,111 @@ export class RobotRuntime {
     return { status: 'placed' };
   }
 
+  /**
+   * Execute one leg of a multi-leg route on this robot's own device interface.
+   * The leg runs only when this robot's tool matches the leg, the block is
+   * observed at the leg's source, and local admission passes.
+   *
+   * @param {{ missionId: string, goalRevision: string, objectId: string, inspectorId: string,
+   *           leg: { legId: string, fromLocation: string, toLocation: string, toolId: string } }} job
+   * @returns {Promise<{ status: 'placed'|'blocked'|'refused'|'unknown', reason: string, dispatches: number, receipt?: object }>}
+   */
+  async executeLeg({ missionId, goalRevision, objectId, inspectorId, leg }) {
+    const order = { missionId, goalRevision };
+    const obs = await this.requestObservation(missionId, objectId, inspectorId, `leg:${leg.legId}`);
+    if (!obs) return { status: 'unknown', reason: 'no-observation', dispatches: 0 };
+    if (obs.location !== leg.fromLocation) {
+      this.#decide(order, objectId, 'blocked', 'not-at-leg-source', 0, [], { observation: obs, leg });
+      return { status: 'blocked', reason: 'not-at-leg-source', dispatches: 0 };
+    }
+    const pads = this.cfg.pads ?? [];
+    if (!pads.includes(leg.fromPad) || !pads.includes(leg.toPad)) {
+      this.#decide(order, objectId, 'refused', 'pad-disconnected', 0, [], { observation: obs, leg, pads });
+      return { status: 'refused', reason: 'pad-disconnected', dispatches: 0 };
+    }
+    if (leg.toolId !== this.robot.toolId) {
+      this.#decide(order, objectId, 'refused', 'tool_mismatch', 0, [], { observation: obs, leg });
+      return { status: 'refused', reason: 'tool_mismatch', dispatches: 0 };
+    }
+    const admission = this.#admit(obs.massG);
+    if (!admission.ok) {
+      this.#decide(order, objectId, 'refused', admission.reason, 0, [], { observation: obs, admission, leg });
+      return { status: 'refused', reason: admission.reason, dispatches: 0 };
+    }
+    const generation = obs.fenceGeneration + 1;
+    const operationKey = logicalOperationKey(missionId, goalRevision, objectId, leg.legId);
+    const workerId = `${this.robot.robotId}/place`;
+    recordPeerClaim(this.store, { objectId, missionId, goalRevision, massG: obs.massG, workerId, claimGeneration: generation, operationKey });
+    recordPlacement(this.store, { objectId, missionId, destination: leg.toLocation, workerId, robotId: this.robot.robotId,
+      claimGeneration: generation, operationKey, dispatchedAt: new Date().toISOString(), transport: this.transport.label });
+    const { response, app } = await this.#runPlaceApp({ missionId, objectId, destination: leg.toLocation, generation, operationKey, massG: obs.massG });
+    if (response.type !== 'receipt') return { status: 'refused', reason: response.reason ?? 'place-refused', dispatches: 0 };
+    const cmd = submitCommand(this.#sceneHandle(), { objectId, operationKey, generation, robotId: this.robot.robotId, workerId,
+      destination: leg.toLocation, fromLocation: leg.fromLocation });
+    if (cmd.state !== 'committed') {
+      this.#decide(order, objectId, 'unknown', `device-${cmd.state}:${cmd.reason ?? ''}`, 1, [], { observation: obs, cmd, leg });
+      return { status: 'unknown', reason: `device-${cmd.state}`, dispatches: 1 };
+    }
+    const receipt = { ...response, destination: leg.toLocation, committedAt: cmd.effectedAt, packageId: app.packageId, effectCommitted: true, legId: leg.legId };
+    recordReceipt(this.store, { objectId, missionId, destination: leg.toLocation, workerId, robotId: this.robot.robotId,
+      claimGeneration: generation, operationKey, committedAt: cmd.effectedAt, packageId: app.packageId,
+      transport: this.transport.label, rawJson: JSON.stringify(receipt) });
+    this.#decide(order, objectId, 'placed', `leg-${leg.legId}-placed`, 1, [], { observation: obs, app, cmd, leg });
+    return { status: 'placed', reason: 'placed', dispatches: 1, receipt };
+  }
+
+  // ── multi-leg route ─────────────────────────────────────────────────────────
+
+  #legDone(order, leg) {
+    const key = logicalOperationKey(order.missionId, order.goalRevision, order.route.objectId, leg.legId);
+    return !!getReceipt(this.store, order.route.objectId, order.missionId, key);
+  }
+
+  /**
+   * Run this robot's next leg when every earlier leg has a receipt. The whole
+   * route is checked first; a disconnected pad stops it before any robot moves.
+   * Each robot decides about its own leg; no robot sequences the others.
+   */
+  async #advanceRoute(order) {
+    const { route } = order;
+    const objectId = route.objectId;
+    const busyKey = `${order.missionId}/${order.goalRevision}/${objectId}`;
+    if (this.routing.has(busyKey)) return;
+    this.routing.add(busyKey);
+    try {
+      await this.#advanceRouteOnce(order);
+    } finally {
+      this.routing.delete(busyKey);
+    }
+  }
+
+  async #advanceRouteOnce(order) {
+    const { route } = order;
+    const objectId = route.objectId;
+    const check = checkRoute(route, order.machines);
+    if (!check.ok) {
+      if (route.legs[0].machineId === this.robot.robotId && !this.#legDone(order, route.legs[0])) {
+        this.#decide(order, objectId, 'blocked', check.reason, 0, [], { check });
+      }
+      return;
+    }
+    for (let i = 0; i < route.legs.length; i++) {
+      const leg = route.legs[i];
+      if (this.#legDone(order, leg)) continue;
+      if (leg.machineId !== this.robot.robotId) return; // someone else's leg is next
+      if (route.legs.slice(0, i).some(prev => !this.#legDone(order, prev))) return;
+      const result = await this.executeLeg({
+        missionId: order.missionId, goalRevision: order.goalRevision, objectId,
+        inspectorId: order.roles.inspector, leg,
+      });
+      if (result.status === 'placed') {
+        const peers = (order.peerIds ?? []).filter(id => id !== this.robot.robotId);
+        await Promise.all(peers.map(p => this.send(p, 'receipt', order.missionId, result.receipt)));
+      }
+      return;
+    }
+  }
+
   #decide(order, objectId, decision, reason, dispatches, missing, evidence) {
     recordDecision(this.store, {
       objectId, missionId: order.missionId, goalRevision: order.goalRevision, robotId: this.robot.robotId,
@@ -517,7 +637,10 @@ export class RobotRuntime {
     if (decision.decision === 'needs-fence') {
       const myGeneration = (row?.claimGeneration ?? 0) + 1;
       try {
-        fenceResult = fenceObject(this.#sceneHandle(), { objectId, toGeneration: myGeneration, robotId: this.robot.robotId });
+        fenceResult = fenceObject(this.#sceneHandle(), {
+          objectId, toGeneration: myGeneration, robotId: this.robot.robotId,
+          operationKey: logicalOperationKey(missionId, order.goalRevision, objectId),
+        });
       } catch (err) {
         if (!(err instanceof SceneError)) throw err;
         fenceResult = { status: 'unavailable', reason: err.code };
