@@ -1,0 +1,29 @@
+{
+  "id": "place",
+  "version": "1.0.0",
+  "role": "place",
+  "artifacts": [
+    {
+      "os": "linux",
+      "arch": "x86-64",
+      "path": "bin/place",
+      "digest": "sha256:c51784bd33eabee8ea10d6db52b4769d00528042694a8b974da8c15cb682f628"
+    }
+  ],
+  "ipc": {
+    "transport": "unix-socket",
+    "socketPath": "/tmp/matterpkg-worker.sock",
+    "protocolVersion": "1.0.0"
+  },
+  "admission": {
+    "massRangeG": {
+      "min": 1,
+      "max": 250
+    },
+    "tools": [
+      "parallel-gripper",
+      "slide-plate"
+    ]
+  },
+  "identityDigest": "sha256:608fdbcb8e1074b77acabb52ac425f00417263f4109d09747096cd9ed692bc7a"
+}

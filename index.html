@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MatterPkg · Workcell compatibility</title>
+<link rel="stylesheet" href="src/workbench.css">
+</head>
+<body>
+<header><div class="brand">MatterPkg</div><span>Robot application workbench</span></header>
+<main>
+<div class="intro"><div><h1>Workcell compatibility</h1><p>Resolve an application against a workcell, inspect the evidence, and run the eligible plan in a local fixture.</p></div><span class="mode">Local simulation</span></div>
+<section class="panel controls" aria-label="Select inputs">
+<label>Application<select id="package"></select></label><label>Workcell<select id="profile"></select></label>
+</section>
+<div class="columns">
+<section class="panel"><div class="panel-heading"><h2>Compatibility</h2><strong id="verdict" class="tag" aria-live="polite">Loading</strong></div>
+<div id="checks"></div>
+<div class="actions"><button id="install" disabled>Install plan</button><button id="run" disabled>Run fixture</button><button id="reset" class="secondary" disabled>Reset</button></div>
+<p id="status" role="status"></p>
+<details><summary>Compare with another workcell</summary><label>Compare current checks with<select id="compare"></select></label><p id="comparison"></p></details>
+<details><summary>Export or verify a lock</summary><p>A lock identifies the package, workcell, scene and resolved assignment. Verification compares it with the current inputs.</p><div class="actions"><button class="secondary" id="export" disabled>Export lock</button><label class="filebutton">Verify lock<input type="file" id="verify" accept=".json,application/json"></label></div><p id="lock-status" role="status"></p></details>
+</section>
+<section class="panel"><div class="panel-heading"><h2>Fixture scene</h2><span id="phase">Initial state</span></div>
+<div id="scene" class="scene"></div><p id="outcome" aria-live="polite"></p>
+<details><summary>Execution record</summary><pre id="trace">Run a compatible fixture to capture its result.</pre></details>
+<details><summary>Inspect or edit inputs</summary><p>Edit the package, profile or scene, then apply them to the same resolver.</p><label for="inputs">Input JSON</label><textarea id="inputs" rows="11" spellcheck="false"></textarea><button id="apply" class="secondary">Apply inputs</button><p id="edit-status" role="status"></p></details>
+<details><summary>Check independent task evidence</summary><p>For the same successful controller result, select what the synthetic observer reported about block B1.</p>
+<label>Observation<select id="observation"><option value="correct">B1 in its requested blue bin</option><option value="wrong">B1 in the wrong bin</option><option value="absent">No observation</option><option value="early">Correct bin, observed before the action</option></select></label><p id="observation-outcome" role="status"></p></details>
+</section></div>
+</main><footer>Amretra Dynamics · MatterPkg · Apache-2.0</footer>
+<script type="module" src="src/workbench.mjs"></script>
+</body></html>

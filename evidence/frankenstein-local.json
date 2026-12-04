@@ -1,0 +1,122 @@
+{
+  "label": {
+    "apps": "compiled linux-x86-64 binaries, real OS processes",
+    "robots": "three independent runtimes on one host",
+    "devices": "simulated-scene",
+    "hardware": "none",
+    "transport": "local-unix-socket",
+    "liveMegas": false
+  },
+  "codeRef": "bede90c13bf522e35bbb6247bb32143687af372f",
+  "missionId": "mission-1",
+  "cases": [
+    {
+      "case": "A",
+      "title": "Lost reply BEFORE the effect (block still in the tray)",
+      "variant": {
+        "interrupt": "after-accept",
+        "drainAfter": true
+      },
+      "backupDecision": "placed",
+      "reason": "backup-placed",
+      "backupCommandsToDevice": 1,
+      "missingEvidence": [],
+      "block2Location": "blue-bin",
+      "effectsOnBlock2": [
+        {
+          "robot": "slide-table",
+          "generation": 2
+        }
+      ],
+      "originalCommandStates": [
+        "withdrawn"
+      ],
+      "lateDrain": [],
+      "block1Preserved": true
+    },
+    {
+      "case": "B",
+      "title": "Lost reply AFTER the effect (block already in its bin)",
+      "variant": {
+        "interrupt": "after-effect"
+      },
+      "backupDecision": "zero-dispatch",
+      "reason": "destination-observed",
+      "backupCommandsToDevice": 0,
+      "missingEvidence": [],
+      "block2Location": "blue-bin",
+      "effectsOnBlock2": [
+        {
+          "robot": "bench-gripper",
+          "generation": 1
+        }
+      ],
+      "originalCommandStates": [
+        "committed"
+      ],
+      "lateDrain": null,
+      "block1Preserved": true
+    },
+    {
+      "case": "C",
+      "title": "Source visible, but the old command cannot be excluded (device has no fence)",
+      "variant": {
+        "interrupt": "after-accept",
+        "fenceSupported": false
+      },
+      "backupDecision": "unknown",
+      "reason": "old-authority-unsettled",
+      "backupCommandsToDevice": 0,
+      "missingEvidence": [
+        "old-authority-exclusion"
+      ],
+      "block2Location": "tray",
+      "effectsOnBlock2": [],
+      "originalCommandStates": [
+        "accepted"
+      ],
+      "lateDrain": null,
+      "block1Preserved": true
+    },
+    {
+      "case": "D",
+      "title": "Observation missing (inspector unreachable)",
+      "variant": {
+        "interrupt": "after-accept",
+        "inspectorUp": false
+      },
+      "backupDecision": "unknown",
+      "reason": "no-observation",
+      "backupCommandsToDevice": 0,
+      "missingEvidence": [
+        "fresh-source-observation"
+      ],
+      "block2Location": "tray",
+      "effectsOnBlock2": [],
+      "originalCommandStates": [
+        "accepted"
+      ],
+      "lateDrain": null,
+      "block1Preserved": true
+    },
+    {
+      "case": "E",
+      "title": "Load changed 100 g -> 137 g; the 120 g backup",
+      "variant": {
+        "interrupt": "after-accept",
+        "massG": 137
+      },
+      "backupDecision": "refused",
+      "reason": "mass_exceeds_robot_limit",
+      "backupCommandsToDevice": 0,
+      "missingEvidence": [],
+      "block2Location": "tray",
+      "effectsOnBlock2": [],
+      "originalCommandStates": [
+        "accepted"
+      ],
+      "lateDrain": null,
+      "block1Preserved": true
+    }
+  ]
+}

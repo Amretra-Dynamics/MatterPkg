@@ -1,0 +1,147 @@
+[
+  {
+    "id": "sort-on-gripper",
+    "packageId": "block-sort",
+    "profileId": "bench-gripper",
+    "expected": "eligible",
+    "rationale": "The installed providers meet the stated fixture load and software requirements."
+  },
+  {
+    "id": "sort-on-slide",
+    "packageId": "block-sort",
+    "profileId": "slide-table",
+    "expected": "eligible",
+    "rationale": "A distinct transfer provider can satisfy the same 100 g item requirement."
+  },
+  {
+    "id": "observe-with-unverified-tool",
+    "packageId": "color-count",
+    "profileId": "lab-prototype",
+    "expected": "eligible",
+    "rationale": "This observation-only package has no transfer requirement."
+  },
+  {
+    "id": "light-gripper",
+    "packageId": "load-transfer",
+    "profileId": "cell-light-tool",
+    "expected": "eligible",
+    "rationale": "The current 500 g tool plus 4000 g item falls within the stated 5000 g fixture ceiling."
+  },
+  {
+    "id": "heavy-gripper",
+    "packageId": "load-transfer",
+    "profileId": "cell-heavy-tool",
+    "expected": "incompatible",
+    "rationale": "The current 1500 g tool plus 4000 g item exceeds the stated 5000 g fixture ceiling."
+  },
+  {
+    "id": "missing-reader",
+    "packageId": "block-sort",
+    "profileId": "bench-gripper",
+    "expected": "incompatible",
+    "rationale": "The required reader is absent from this fixture inventory.",
+    "profileEdits": [
+      {
+        "path": [
+          "providers",
+          "read-color"
+        ],
+        "delete": true
+      }
+    ]
+  },
+  {
+    "id": "excluded-software-version",
+    "packageId": "block-sort",
+    "profileId": "slide-table",
+    "expected": "incompatible",
+    "rationale": "The installed version equals the exclusive upper bound.",
+    "profileEdits": [
+      {
+        "path": [
+          "software",
+          "scene-core"
+        ],
+        "value": "2.0.0"
+      }
+    ]
+  },
+  {
+    "id": "declared-only",
+    "packageId": "block-sort",
+    "profileId": "lab-prototype",
+    "expected": "unknown",
+    "rationale": "A numeric limit is declared but lacks confirming evidence for a transfer."
+  },
+  {
+    "id": "previous-gripper-evidence",
+    "packageId": "load-transfer",
+    "profileId": "cell-old-evidence",
+    "expected": "unknown",
+    "rationale": "The available rating refers to the old tool. The current tool has no verified fixture rating."
+  },
+  {
+    "id": "missing-load-ceiling",
+    "packageId": "load-transfer",
+    "profileId": "cell-light-tool",
+    "expected": "unknown",
+    "rationale": "The numerical ceiling is absent.",
+    "profileEdits": [
+      {
+        "path": [
+          "limit",
+          "maxTotalG"
+        ],
+        "delete": true
+      }
+    ]
+  },
+  {
+    "id": "exact-load-boundary",
+    "packageId": "block-sort",
+    "profileId": "bench-gripper",
+    "expected": "eligible",
+    "rationale": "The 40 g tool and 100 g item exactly reach the 140 g synthetic ceiling.",
+    "profileEdits": [
+      {
+        "path": [
+          "limit",
+          "maxTotalG"
+        ],
+        "value": 140
+      }
+    ]
+  },
+  {
+    "id": "one-gram-over",
+    "packageId": "block-sort",
+    "profileId": "bench-gripper",
+    "expected": "incompatible",
+    "rationale": "The same combination exceeds the synthetic ceiling by one gram.",
+    "profileEdits": [
+      {
+        "path": [
+          "limit",
+          "maxTotalG"
+        ],
+        "value": 139
+      }
+    ]
+  },
+  {
+    "id": "unknown-tool-mass",
+    "packageId": "load-transfer",
+    "profileId": "cell-light-tool",
+    "expected": "unknown",
+    "rationale": "The installed tool has no measured mass in this fixture.",
+    "profileEdits": [
+      {
+        "path": [
+          "tool",
+          "massG"
+        ],
+        "delete": true
+      }
+    ]
+  }
+]

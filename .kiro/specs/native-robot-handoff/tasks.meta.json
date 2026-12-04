@@ -1,0 +1,374 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1 Define the native package schema and digest-pin format": [
+      {
+        "executionId": "33015240-f83c-454b-b7fe-9fc0663c0664",
+        "chatSessionId": "sess_215375a7-df80-4744-885e-e38d0214db92",
+        "timestamp": 1796404382736
+      },
+      {
+        "executionId": "33015240-f83c-454b-b7fe-9fc0663c0664",
+        "chatSessionId": "sess_215375a7-df80-4744-885e-e38d0214db92",
+        "timestamp": 1796404388578
+      },
+      {
+        "executionId": "33015240-f83c-454b-b7fe-9fc0663c0664",
+        "chatSessionId": "sess_215375a7-df80-4744-885e-e38d0214db92",
+        "timestamp": 1796404442157
+      }
+    ],
+    "1.2 Build the Inspect binary for Linux x86-64": [
+      {
+        "executionId": "33015240-f83c-454b-b7fe-9fc0663c0664",
+        "chatSessionId": "sess_215375a7-df80-4744-885e-e38d0214db92",
+        "timestamp": 1796404382740
+      },
+      {
+        "executionId": "33015240-f83c-454b-b7fe-9fc0663c0664",
+        "chatSessionId": "sess_215375a7-df80-4744-885e-e38d0214db92",
+        "timestamp": 1796404445052
+      },
+      {
+        "executionId": "33015240-f83c-454b-b7fe-9fc0663c0664",
+        "chatSessionId": "sess_215375a7-df80-4744-885e-e38d0214db92",
+        "timestamp": 1796404860583
+      }
+    ],
+    "1.3 Build the Place binary for Linux x86-64": [
+      {
+        "executionId": "33015240-f83c-454b-b7fe-9fc0663c0664",
+        "chatSessionId": "sess_215375a7-df80-4744-885e-e38d0214db92",
+        "timestamp": 1796404382745
+      },
+      {
+        "executionId": "33015240-f83c-454b-b7fe-9fc0663c0664",
+        "chatSessionId": "sess_215375a7-df80-4744-885e-e38d0214db92",
+        "timestamp": 1796404447728
+      },
+      {
+        "executionId": "33015240-f83c-454b-b7fe-9fc0663c0664",
+        "chatSessionId": "sess_215375a7-df80-4744-885e-e38d0214db92",
+        "timestamp": 1796404863112
+      }
+    ],
+    "1.4 Implement the host launcher in Node.js": [
+      {
+        "executionId": "33015240-f83c-454b-b7fe-9fc0663c0664",
+        "chatSessionId": "sess_215375a7-df80-4744-885e-e38d0214db92",
+        "timestamp": 1796404382750
+      },
+      {
+        "executionId": "33015240-f83c-454b-b7fe-9fc0663c0664",
+        "chatSessionId": "sess_215375a7-df80-4744-885e-e38d0214db92",
+        "timestamp": 1796404865692
+      },
+      {
+        "executionId": "33015240-f83c-454b-b7fe-9fc0663c0664",
+        "chatSessionId": "sess_215375a7-df80-4744-885e-e38d0214db92",
+        "timestamp": 1796404992289
+      }
+    ],
+    "2.1 Implement the mission and worker session model": [
+      {
+        "executionId": "33015240-f83c-454b-b7fe-9fc0663c0664",
+        "chatSessionId": "sess_215375a7-df80-4744-885e-e38d0214db92",
+        "timestamp": 1796404382755
+      },
+      {
+        "executionId": "33015240-f83c-454b-b7fe-9fc0663c0664",
+        "chatSessionId": "sess_215375a7-df80-4744-885e-e38d0214db92",
+        "timestamp": 1796404998256
+      },
+      {
+        "executionId": "33015240-f83c-454b-b7fe-9fc0663c0664",
+        "chatSessionId": "sess_215375a7-df80-4744-885e-e38d0214db92",
+        "timestamp": 1796405381385
+      }
+    ],
+    "2.2 Implement object-specific observation exchange over IPC": [
+      {
+        "executionId": "33015240-f83c-454b-b7fe-9fc0663c0664",
+        "chatSessionId": "sess_215375a7-df80-4744-885e-e38d0214db92",
+        "timestamp": 1796404382759
+      },
+      {
+        "executionId": "33015240-f83c-454b-b7fe-9fc0663c0664",
+        "chatSessionId": "sess_215375a7-df80-4744-885e-e38d0214db92",
+        "timestamp": 1796405384250
+      },
+      {
+        "executionId": "33015240-f83c-454b-b7fe-9fc0663c0664",
+        "chatSessionId": "sess_215375a7-df80-4744-885e-e38d0214db92",
+        "timestamp": 1796405816193
+      }
+    ],
+    "2.3 Implement the SQLite evidence store": [
+      {
+        "executionId": "33015240-f83c-454b-b7fe-9fc0663c0664",
+        "chatSessionId": "sess_215375a7-df80-4744-885e-e38d0214db92",
+        "timestamp": 1796404382764
+      },
+      {
+        "executionId": "33015240-f83c-454b-b7fe-9fc0663c0664",
+        "chatSessionId": "sess_215375a7-df80-4744-885e-e38d0214db92",
+        "timestamp": 1796405386740
+      },
+      {
+        "executionId": "33015240-f83c-454b-b7fe-9fc0663c0664",
+        "chatSessionId": "sess_215375a7-df80-4744-885e-e38d0214db92",
+        "timestamp": 1796405818821
+      }
+    ],
+    "2.4 Implement interrupt and checkpoint support": [
+      {
+        "executionId": "33015240-f83c-454b-b7fe-9fc0663c0664",
+        "chatSessionId": "sess_215375a7-df80-4744-885e-e38d0214db92",
+        "timestamp": 1796404382780
+      },
+      {
+        "executionId": "33015240-f83c-454b-b7fe-9fc0663c0664",
+        "chatSessionId": "sess_215375a7-df80-4744-885e-e38d0214db92",
+        "timestamp": 1796405821173
+      },
+      {
+        "executionId": "33015240-f83c-454b-b7fe-9fc0663c0664",
+        "chatSessionId": "sess_215375a7-df80-4744-885e-e38d0214db92",
+        "timestamp": 1796406421211
+      }
+    ],
+    "3. Checkpoint — ensure Tasks 1 and 2 pass before proceeding": [
+      {
+        "executionId": "33015240-f83c-454b-b7fe-9fc0663c0664",
+        "chatSessionId": "sess_215375a7-df80-4744-885e-e38d0214db92",
+        "timestamp": 1796404382783
+      },
+      {
+        "executionId": "33015240-f83c-454b-b7fe-9fc0663c0664",
+        "chatSessionId": "sess_215375a7-df80-4744-885e-e38d0214db92",
+        "timestamp": 1796406424417
+      },
+      {
+        "executionId": "33015240-f83c-454b-b7fe-9fc0663c0664",
+        "chatSessionId": "sess_215375a7-df80-4744-885e-e38d0214db92",
+        "timestamp": 1796406790576
+      }
+    ],
+    "4.1 Implement claim generation and operation key": [
+      {
+        "executionId": "33015240-f83c-454b-b7fe-9fc0663c0664",
+        "chatSessionId": "sess_215375a7-df80-4744-885e-e38d0214db92",
+        "timestamp": 1796404382786
+      },
+      {
+        "executionId": "33015240-f83c-454b-b7fe-9fc0663c0664",
+        "chatSessionId": "sess_215375a7-df80-4744-885e-e38d0214db92",
+        "timestamp": 1796406793624
+      },
+      {
+        "executionId": "33015240-f83c-454b-b7fe-9fc0663c0664",
+        "chatSessionId": "sess_215375a7-df80-4744-885e-e38d0214db92",
+        "timestamp": 1796406891623
+      }
+    ],
+    "4.2 Implement the pre-commit interruption path": [
+      {
+        "executionId": "33015240-f83c-454b-b7fe-9fc0663c0664",
+        "chatSessionId": "sess_215375a7-df80-4744-885e-e38d0214db92",
+        "timestamp": 1796404382789
+      },
+      {
+        "executionId": "33015240-f83c-454b-b7fe-9fc0663c0664",
+        "chatSessionId": "sess_215375a7-df80-4744-885e-e38d0214db92",
+        "timestamp": 1796406894689
+      },
+      {
+        "executionId": "33015240-f83c-454b-b7fe-9fc0663c0664",
+        "chatSessionId": "sess_215375a7-df80-4744-885e-e38d0214db92",
+        "timestamp": 1796407726647
+      }
+    ],
+    "4.3 Implement the post-commit zero-dispatch path": [
+      {
+        "executionId": "33015240-f83c-454b-b7fe-9fc0663c0664",
+        "chatSessionId": "sess_215375a7-df80-4744-885e-e38d0214db92",
+        "timestamp": 1796404382792
+      },
+      {
+        "executionId": "33015240-f83c-454b-b7fe-9fc0663c0664",
+        "chatSessionId": "sess_215375a7-df80-4744-885e-e38d0214db92",
+        "timestamp": 1796406897220
+      },
+      {
+        "executionId": "33015240-f83c-454b-b7fe-9fc0663c0664",
+        "chatSessionId": "sess_215375a7-df80-4744-885e-e38d0214db92",
+        "timestamp": 1796407729414
+      }
+    ],
+    "4.4 Implement the unknown/evidence-missing path": [
+      {
+        "executionId": "33015240-f83c-454b-b7fe-9fc0663c0664",
+        "chatSessionId": "sess_215375a7-df80-4744-885e-e38d0214db92",
+        "timestamp": 1796404382795
+      },
+      {
+        "executionId": "33015240-f83c-454b-b7fe-9fc0663c0664",
+        "chatSessionId": "sess_215375a7-df80-4744-885e-e38d0214db92",
+        "timestamp": 1796406899600
+      },
+      {
+        "executionId": "33015240-f83c-454b-b7fe-9fc0663c0664",
+        "chatSessionId": "sess_215375a7-df80-4744-885e-e38d0214db92",
+        "timestamp": 1796407732163
+      }
+    ],
+    "4.5 Implement mass binding and 120 g / 137 g refusal": [
+      {
+        "executionId": "33015240-f83c-454b-b7fe-9fc0663c0664",
+        "chatSessionId": "sess_215375a7-df80-4744-885e-e38d0214db92",
+        "timestamp": 1796404382798
+      },
+      {
+        "executionId": "33015240-f83c-454b-b7fe-9fc0663c0664",
+        "chatSessionId": "sess_215375a7-df80-4744-885e-e38d0214db92",
+        "timestamp": 1796407735247
+      }
+    ],
+    "4.6 Implement delayed-generation refusal": [
+      {
+        "executionId": "33015240-f83c-454b-b7fe-9fc0663c0664",
+        "chatSessionId": "sess_215375a7-df80-4744-885e-e38d0214db92",
+        "timestamp": 1796404382800
+      },
+      {
+        "executionId": "33015240-f83c-454b-b7fe-9fc0663c0664",
+        "chatSessionId": "sess_215375a7-df80-4744-885e-e38d0214db92",
+        "timestamp": 1796407737782
+      }
+    ],
+    "4.7 Implement restart durability": [
+      {
+        "executionId": "33015240-f83c-454b-b7fe-9fc0663c0664",
+        "chatSessionId": "sess_215375a7-df80-4744-885e-e38d0214db92",
+        "timestamp": 1796404382803
+      },
+      {
+        "executionId": "33015240-f83c-454b-b7fe-9fc0663c0664",
+        "chatSessionId": "sess_215375a7-df80-4744-885e-e38d0214db92",
+        "timestamp": 1796407740590
+      }
+    ],
+    "5. Checkpoint — ensure Task 4 passes before proceeding": [
+      {
+        "executionId": "33015240-f83c-454b-b7fe-9fc0663c0664",
+        "chatSessionId": "sess_215375a7-df80-4744-885e-e38d0214db92",
+        "timestamp": 1796404382806
+      }
+    ],
+    "6.1 Define the Megas adapter interface": [
+      {
+        "executionId": "33015240-f83c-454b-b7fe-9fc0663c0664",
+        "chatSessionId": "sess_215375a7-df80-4744-885e-e38d0214db92",
+        "timestamp": 1796404382808
+      }
+    ],
+    "6.2 Implement agent session 1 (inspector)": [
+      {
+        "executionId": "33015240-f83c-454b-b7fe-9fc0663c0664",
+        "chatSessionId": "sess_215375a7-df80-4744-885e-e38d0214db92",
+        "timestamp": 1796404382811
+      }
+    ],
+    "6.3 Implement agent session 2 (placer/backup)": [
+      {
+        "executionId": "33015240-f83c-454b-b7fe-9fc0663c0664",
+        "chatSessionId": "sess_215375a7-df80-4744-885e-e38d0214db92",
+        "timestamp": 1796404382814
+      }
+    ],
+    "6.4 Implement per-trace transport labeling": [
+      {
+        "executionId": "33015240-f83c-454b-b7fe-9fc0663c0664",
+        "chatSessionId": "sess_215375a7-df80-4744-885e-e38d0214db92",
+        "timestamp": 1796404382816
+      }
+    ],
+    "7.1 Implement the per-block status model": [
+      {
+        "executionId": "33015240-f83c-454b-b7fe-9fc0663c0664",
+        "chatSessionId": "sess_215375a7-df80-4744-885e-e38d0214db92",
+        "timestamp": 1796404382819
+      }
+    ],
+    "7.2 Implement the operator CLI or HTML table": [
+      {
+        "executionId": "33015240-f83c-454b-b7fe-9fc0663c0664",
+        "chatSessionId": "sess_215375a7-df80-4744-885e-e38d0214db92",
+        "timestamp": 1796404382821
+      }
+    ],
+    "7.3 Implement revision recording": [
+      {
+        "executionId": "33015240-f83c-454b-b7fe-9fc0663c0664",
+        "chatSessionId": "sess_215375a7-df80-4744-885e-e38d0214db92",
+        "timestamp": 1796404382824
+      }
+    ],
+    "8.1 Define the staged route model": [
+      {
+        "executionId": "33015240-f83c-454b-b7fe-9fc0663c0664",
+        "chatSessionId": "sess_215375a7-df80-4744-885e-e38d0214db92",
+        "timestamp": 1796404382827
+      }
+    ],
+    "8.2 Implement the shared-pad check": [
+      {
+        "executionId": "33015240-f83c-454b-b7fe-9fc0663c0664",
+        "chatSessionId": "sess_215375a7-df80-4744-885e-e38d0214db92",
+        "timestamp": 1796404382829
+      }
+    ],
+    "8.3 Implement disconnected-pad refusal": [
+      {
+        "executionId": "33015240-f83c-454b-b7fe-9fc0663c0664",
+        "chatSessionId": "sess_215375a7-df80-4744-885e-e38d0214db92",
+        "timestamp": 1796404382832
+      }
+    ],
+    "8.4 Implement first-leg reuse on tool change": [
+      {
+        "executionId": "33015240-f83c-454b-b7fe-9fc0663c0664",
+        "chatSessionId": "sess_215375a7-df80-4744-885e-e38d0214db92",
+        "timestamp": 1796404382834
+      }
+    ],
+    "8.5 Implement goal-revision / receipt relationship": [
+      {
+        "executionId": "33015240-f83c-454b-b7fe-9fc0663c0664",
+        "chatSessionId": "sess_215375a7-df80-4744-885e-e38d0214db92",
+        "timestamp": 1796404382837
+      }
+    ],
+    "9. Final checkpoint — ensure all tests pass": [
+      {
+        "executionId": "33015240-f83c-454b-b7fe-9fc0663c0664",
+        "chatSessionId": "sess_215375a7-df80-4744-885e-e38d0214db92",
+        "timestamp": 1796404382839
+      }
+    ],
+    "1. Launch the two native apps": [
+      {
+        "executionId": "33015240-f83c-454b-b7fe-9fc0663c0664",
+        "chatSessionId": "sess_215375a7-df80-4744-885e-e38d0214db92",
+        "timestamp": 1796404992295
+      }
+    ],
+    "2. Complete one batch through two workers": [
+      {
+        "executionId": "33015240-f83c-454b-b7fe-9fc0663c0664",
+        "chatSessionId": "sess_215375a7-df80-4744-885e-e38d0214db92",
+        "timestamp": 1796406421214
+      }
+    ]
+  }
+}

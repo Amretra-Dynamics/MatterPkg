@@ -1,0 +1,474 @@
+{
+  "label": {
+    "transport": "live-megas-moves-agent-mailbox",
+    "megasVersion": "0.5.0",
+    "devices": "simulated-scene",
+    "hardware": "none",
+    "topology": "one local Megas installation, one MCP session per robot process"
+  },
+  "runId": "run2413b6",
+  "missionId": "mission-1",
+  "results": {
+    "lost-reply-before-effect": {
+      "decision": "placed",
+      "reason": "backup-placed",
+      "backupDispatches": 1,
+      "block2": "blue-bin",
+      "effectsForBlock2": [
+        {
+          "robotId": "slide-table",
+          "generation": 2
+        }
+      ],
+      "backupDeviceCommands": 1,
+      "sessions": {
+        "inspect-arm": {
+          "megasPeerEvents": 13,
+          "nonMegasPeerEvents": 0
+        },
+        "bench-gripper": {
+          "megasPeerEvents": 14,
+          "nonMegasPeerEvents": 0
+        },
+        "slide-table": {
+          "megasPeerEvents": 9,
+          "nonMegasPeerEvents": 0
+        }
+      },
+      "backupMailboxEvents": 9
+    },
+    "lost-reply-after-effect": {
+      "decision": "zero-dispatch",
+      "reason": "destination-observed",
+      "backupDispatches": 0,
+      "block2": "blue-bin",
+      "effectsForBlock2": [
+        {
+          "robotId": "bench-gripper",
+          "generation": 1
+        }
+      ],
+      "backupDeviceCommands": 0,
+      "sessions": {
+        "inspect-arm": {
+          "megasPeerEvents": 13,
+          "nonMegasPeerEvents": 0
+        },
+        "bench-gripper": {
+          "megasPeerEvents": 14,
+          "nonMegasPeerEvents": 0
+        },
+        "slide-table": {
+          "megasPeerEvents": 9,
+          "nonMegasPeerEvents": 0
+        }
+      },
+      "backupMailboxEvents": 9
+    }
+  },
+  "note": "megasMessages lists the second run (the state saved before it was reset). Message ids come from the Megas mailbox, not from MatterPkg.",
+  "megasMessages": {
+    "inspect-arm": [
+      {
+        "direction": "in",
+        "type": "work-order",
+        "from": "operator",
+        "to": "inspect-arm",
+        "message_id": "msg_63aa54406f4644339bbe761d1847c10a",
+        "sequence": 229,
+        "trace_id": "trace_6495b10a41c449d0a355796878a61684",
+        "sender_agent": "matterpkg-run2413b6-operator",
+        "authority_granted": false
+      },
+      {
+        "direction": "out",
+        "type": "work-order-ack",
+        "from": "inspect-arm",
+        "to": "operator",
+        "message_id": "msg_0c2ec016b5244f24bfed95a1f2346c6d",
+        "sequence": 232,
+        "trace_id": "trace_ad01418630674e51bff8b4f29950c4a3",
+        "sender_agent": "matterpkg-run2413b6-inspect-arm",
+        "authority_granted": false
+      },
+      {
+        "direction": "in",
+        "type": "observe-request",
+        "from": "bench-gripper",
+        "to": "inspect-arm",
+        "message_id": "msg_ef36d45faded4de8a539a128ddd12b6c",
+        "sequence": 234,
+        "trace_id": "trace_c5bb1b19c48347aea81e3255f9b5ef4b",
+        "sender_agent": "matterpkg-run2413b6-bench-gripper",
+        "authority_granted": false
+      },
+      {
+        "direction": "out",
+        "type": "observation",
+        "from": "inspect-arm",
+        "to": "bench-gripper",
+        "message_id": "msg_0849405231094624ab18b0eec1cc9066",
+        "sequence": 236,
+        "trace_id": "trace_1cb1cb252f394e36b345ae655a852585",
+        "sender_agent": "matterpkg-run2413b6-inspect-arm",
+        "authority_granted": false
+      },
+      {
+        "direction": "in",
+        "type": "claim",
+        "from": "bench-gripper",
+        "to": "inspect-arm",
+        "message_id": "msg_023ef1d66ebb41cd81b29f17b073078f",
+        "sequence": 237,
+        "trace_id": "trace_dcb2cf43b81449cfacb5ad2d3a247e17",
+        "sender_agent": "matterpkg-run2413b6-bench-gripper",
+        "authority_granted": false
+      },
+      {
+        "direction": "in",
+        "type": "receipt",
+        "from": "bench-gripper",
+        "to": "inspect-arm",
+        "message_id": "msg_0a6bd187ef85447987f23a056323cc8b",
+        "sequence": 239,
+        "trace_id": "trace_3bf15aede6694c438a238cddb9ecd652",
+        "sender_agent": "matterpkg-run2413b6-bench-gripper",
+        "authority_granted": false
+      },
+      {
+        "direction": "in",
+        "type": "work-order",
+        "from": "operator",
+        "to": "inspect-arm",
+        "message_id": "msg_a550e0765f5b47a19677772353c409d2",
+        "sequence": 253,
+        "trace_id": "trace_28caeb8b4b32456c94b2dea25c3191cb",
+        "sender_agent": "matterpkg-run2413b6-operator",
+        "authority_granted": false
+      },
+      {
+        "direction": "out",
+        "type": "work-order-ack",
+        "from": "inspect-arm",
+        "to": "operator",
+        "message_id": "msg_89094738cc594944bfb915287bebbaf8",
+        "sequence": 256,
+        "trace_id": "trace_1d52cac35fc748bebf5cf5df18237aff",
+        "sender_agent": "matterpkg-run2413b6-inspect-arm",
+        "authority_granted": false
+      },
+      {
+        "direction": "in",
+        "type": "observe-request",
+        "from": "bench-gripper",
+        "to": "inspect-arm",
+        "message_id": "msg_5c921635276142979dc487acd66e8d3a",
+        "sequence": 259,
+        "trace_id": "trace_e24747ca09c44c36997e74f37c1f37ec",
+        "sender_agent": "matterpkg-run2413b6-bench-gripper",
+        "authority_granted": false
+      },
+      {
+        "direction": "out",
+        "type": "observation",
+        "from": "inspect-arm",
+        "to": "bench-gripper",
+        "message_id": "msg_df13a749d0b54c48a8c1464f9ddf4a96",
+        "sequence": 260,
+        "trace_id": "trace_3746819752304c0e9b9524aa58a35700",
+        "sender_agent": "matterpkg-run2413b6-inspect-arm",
+        "authority_granted": false
+      },
+      {
+        "direction": "in",
+        "type": "claim",
+        "from": "bench-gripper",
+        "to": "inspect-arm",
+        "message_id": "msg_6980a0a534cd497ab06676617823c1b3",
+        "sequence": 261,
+        "trace_id": "trace_8417f5be4caf463aabd41a2a13a7df9e",
+        "sender_agent": "matterpkg-run2413b6-bench-gripper",
+        "authority_granted": false
+      },
+      {
+        "direction": "in",
+        "type": "observe-request",
+        "from": "slide-table",
+        "to": "inspect-arm",
+        "message_id": "msg_014e970e0cb342a688655dd81470f3ea",
+        "sequence": 263,
+        "trace_id": "trace_f636b7e10b15491384a89ccb031430cd",
+        "sender_agent": "matterpkg-run2413b6-slide-table",
+        "authority_granted": false
+      },
+      {
+        "direction": "out",
+        "type": "observation",
+        "from": "inspect-arm",
+        "to": "slide-table",
+        "message_id": "msg_4691104eeafd417aaf618ebae3513f68",
+        "sequence": 264,
+        "trace_id": "trace_abdb1e9f3379436d9e7995f1bd47c736",
+        "sender_agent": "matterpkg-run2413b6-inspect-arm",
+        "authority_granted": false
+      }
+    ],
+    "bench-gripper": [
+      {
+        "direction": "in",
+        "type": "work-order",
+        "from": "operator",
+        "to": "bench-gripper",
+        "message_id": "msg_a82bf0bb43064f2f902bc56775362ef8",
+        "sequence": 230,
+        "trace_id": "trace_56073f16a9504092a08f322af13372df",
+        "sender_agent": "matterpkg-run2413b6-operator",
+        "authority_granted": false
+      },
+      {
+        "direction": "out",
+        "type": "work-order-ack",
+        "from": "bench-gripper",
+        "to": "operator",
+        "message_id": "msg_72b7d4144557428c8b1b8e80aecc1ed4",
+        "sequence": 233,
+        "trace_id": "trace_da34d614d92b45bc97d3df19149aa8ee",
+        "sender_agent": "matterpkg-run2413b6-bench-gripper",
+        "authority_granted": false
+      },
+      {
+        "direction": "out",
+        "type": "observe-request",
+        "from": "bench-gripper",
+        "to": "inspect-arm",
+        "message_id": "msg_ef36d45faded4de8a539a128ddd12b6c",
+        "sequence": 234,
+        "trace_id": "trace_c5bb1b19c48347aea81e3255f9b5ef4b",
+        "sender_agent": "matterpkg-run2413b6-bench-gripper",
+        "authority_granted": false
+      },
+      {
+        "direction": "in",
+        "type": "observation",
+        "from": "inspect-arm",
+        "to": "bench-gripper",
+        "message_id": "msg_0849405231094624ab18b0eec1cc9066",
+        "sequence": 236,
+        "trace_id": "trace_1cb1cb252f394e36b345ae655a852585",
+        "sender_agent": "matterpkg-run2413b6-inspect-arm",
+        "authority_granted": false
+      },
+      {
+        "direction": "out",
+        "type": "claim",
+        "from": "bench-gripper",
+        "to": "inspect-arm",
+        "message_id": "msg_023ef1d66ebb41cd81b29f17b073078f",
+        "sequence": 237,
+        "trace_id": "trace_dcb2cf43b81449cfacb5ad2d3a247e17",
+        "sender_agent": "matterpkg-run2413b6-bench-gripper",
+        "authority_granted": false
+      },
+      {
+        "direction": "out",
+        "type": "claim",
+        "from": "bench-gripper",
+        "to": "slide-table",
+        "message_id": "msg_35ca808dcaa54f36990055d06c69cd34",
+        "sequence": 238,
+        "trace_id": "trace_4552f211cb8d4f5bb9c06d6d012a0cd5",
+        "sender_agent": "matterpkg-run2413b6-bench-gripper",
+        "authority_granted": false
+      },
+      {
+        "direction": "out",
+        "type": "receipt",
+        "from": "bench-gripper",
+        "to": "inspect-arm",
+        "message_id": "msg_0a6bd187ef85447987f23a056323cc8b",
+        "sequence": 239,
+        "trace_id": "trace_3bf15aede6694c438a238cddb9ecd652",
+        "sender_agent": "matterpkg-run2413b6-bench-gripper",
+        "authority_granted": false
+      },
+      {
+        "direction": "out",
+        "type": "receipt",
+        "from": "bench-gripper",
+        "to": "slide-table",
+        "message_id": "msg_44cbc99fd3fa4be6a4269ed1fb5c62da",
+        "sequence": 240,
+        "trace_id": "trace_b0dbd2612fa94862bc864f5f18cb93a9",
+        "sender_agent": "matterpkg-run2413b6-bench-gripper",
+        "authority_granted": false
+      },
+      {
+        "direction": "in",
+        "type": "work-order",
+        "from": "operator",
+        "to": "bench-gripper",
+        "message_id": "msg_2690104e9d964dd8a435470940f30432",
+        "sequence": 254,
+        "trace_id": "trace_6dfa1e14fa73480182d2bfc75ab73ea7",
+        "sender_agent": "matterpkg-run2413b6-operator",
+        "authority_granted": false
+      },
+      {
+        "direction": "out",
+        "type": "work-order-ack",
+        "from": "bench-gripper",
+        "to": "operator",
+        "message_id": "msg_a8407417fbe34132843a6ee11d90ed43",
+        "sequence": 257,
+        "trace_id": "trace_534d13a3577c4596b712e5b9afa59ab7",
+        "sender_agent": "matterpkg-run2413b6-bench-gripper",
+        "authority_granted": false
+      },
+      {
+        "direction": "out",
+        "type": "observe-request",
+        "from": "bench-gripper",
+        "to": "inspect-arm",
+        "message_id": "msg_5c921635276142979dc487acd66e8d3a",
+        "sequence": 259,
+        "trace_id": "trace_e24747ca09c44c36997e74f37c1f37ec",
+        "sender_agent": "matterpkg-run2413b6-bench-gripper",
+        "authority_granted": false
+      },
+      {
+        "direction": "in",
+        "type": "observation",
+        "from": "inspect-arm",
+        "to": "bench-gripper",
+        "message_id": "msg_df13a749d0b54c48a8c1464f9ddf4a96",
+        "sequence": 260,
+        "trace_id": "trace_3746819752304c0e9b9524aa58a35700",
+        "sender_agent": "matterpkg-run2413b6-inspect-arm",
+        "authority_granted": false
+      },
+      {
+        "direction": "out",
+        "type": "claim",
+        "from": "bench-gripper",
+        "to": "inspect-arm",
+        "message_id": "msg_6980a0a534cd497ab06676617823c1b3",
+        "sequence": 261,
+        "trace_id": "trace_8417f5be4caf463aabd41a2a13a7df9e",
+        "sender_agent": "matterpkg-run2413b6-bench-gripper",
+        "authority_granted": false
+      },
+      {
+        "direction": "out",
+        "type": "claim",
+        "from": "bench-gripper",
+        "to": "slide-table",
+        "message_id": "msg_02975dbe74204a9890ae9fdda232604e",
+        "sequence": 262,
+        "trace_id": "trace_040c7c9f52b54bde94cba45c37a71d51",
+        "sender_agent": "matterpkg-run2413b6-bench-gripper",
+        "authority_granted": false
+      }
+    ],
+    "slide-table": [
+      {
+        "direction": "in",
+        "type": "work-order",
+        "from": "operator",
+        "to": "slide-table",
+        "message_id": "msg_1b93896721b7405e8850dc6b84c33817",
+        "sequence": 231,
+        "trace_id": "trace_188c52835a874700978d82badf645c42",
+        "sender_agent": "matterpkg-run2413b6-operator",
+        "authority_granted": false
+      },
+      {
+        "direction": "out",
+        "type": "work-order-ack",
+        "from": "slide-table",
+        "to": "operator",
+        "message_id": "msg_0dde80f7439a4be59d4c72cd447829e7",
+        "sequence": 235,
+        "trace_id": "trace_fef59d2f8ed9493b9bc65deceecb8fcf",
+        "sender_agent": "matterpkg-run2413b6-slide-table",
+        "authority_granted": false
+      },
+      {
+        "direction": "in",
+        "type": "claim",
+        "from": "bench-gripper",
+        "to": "slide-table",
+        "message_id": "msg_35ca808dcaa54f36990055d06c69cd34",
+        "sequence": 238,
+        "trace_id": "trace_4552f211cb8d4f5bb9c06d6d012a0cd5",
+        "sender_agent": "matterpkg-run2413b6-bench-gripper",
+        "authority_granted": false
+      },
+      {
+        "direction": "in",
+        "type": "receipt",
+        "from": "bench-gripper",
+        "to": "slide-table",
+        "message_id": "msg_44cbc99fd3fa4be6a4269ed1fb5c62da",
+        "sequence": 240,
+        "trace_id": "trace_b0dbd2612fa94862bc864f5f18cb93a9",
+        "sender_agent": "matterpkg-run2413b6-bench-gripper",
+        "authority_granted": false
+      },
+      {
+        "direction": "in",
+        "type": "work-order",
+        "from": "operator",
+        "to": "slide-table",
+        "message_id": "msg_9354f67fa3504a99a6e778c4e63acebf",
+        "sequence": 255,
+        "trace_id": "trace_40ca80527bd94f668bef2ea76613cd3f",
+        "sender_agent": "matterpkg-run2413b6-operator",
+        "authority_granted": false
+      },
+      {
+        "direction": "out",
+        "type": "work-order-ack",
+        "from": "slide-table",
+        "to": "operator",
+        "message_id": "msg_dc5787ba453447a5b734d17d8e7c5360",
+        "sequence": 258,
+        "trace_id": "trace_497ff31fae614241a74c864b3062c257",
+        "sender_agent": "matterpkg-run2413b6-slide-table",
+        "authority_granted": false
+      },
+      {
+        "direction": "in",
+        "type": "claim",
+        "from": "bench-gripper",
+        "to": "slide-table",
+        "message_id": "msg_02975dbe74204a9890ae9fdda232604e",
+        "sequence": 262,
+        "trace_id": "trace_040c7c9f52b54bde94cba45c37a71d51",
+        "sender_agent": "matterpkg-run2413b6-bench-gripper",
+        "authority_granted": false
+      },
+      {
+        "direction": "out",
+        "type": "observe-request",
+        "from": "slide-table",
+        "to": "inspect-arm",
+        "message_id": "msg_014e970e0cb342a688655dd81470f3ea",
+        "sequence": 263,
+        "trace_id": "trace_f636b7e10b15491384a89ccb031430cd",
+        "sender_agent": "matterpkg-run2413b6-slide-table",
+        "authority_granted": false
+      },
+      {
+        "direction": "in",
+        "type": "observation",
+        "from": "inspect-arm",
+        "to": "slide-table",
+        "message_id": "msg_4691104eeafd417aaf618ebae3513f68",
+        "sequence": 264,
+        "trace_id": "trace_abdb1e9f3379436d9e7995f1bd47c736",
+        "sender_agent": "matterpkg-run2413b6-inspect-arm",
+        "authority_granted": false
+      }
+    ]
+  }
+}

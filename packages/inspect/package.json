@@ -1,0 +1,18 @@
+{
+  "id": "inspect",
+  "version": "1.0.0",
+  "role": "inspect",
+  "artifacts": [
+    {
+      "os": "linux",
+      "arch": "x86-64",
+      "path": "bin/inspect",
+      "digest": "sha256:f48e8c9f5812accb1ee2792ff91b323f9fe3b400cf03d112f79a96b689b4701c"
+    }
+  ],
+  "ipc": {
+    "transport": "unix-socket",
+    "socketPath": "/tmp/matterpkg-worker.sock",
+    "protocolVersion": "1.0.0"
+  }
+}
