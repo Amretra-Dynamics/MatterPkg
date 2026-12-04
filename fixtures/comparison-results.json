@@ -1,0 +1,187 @@
+{
+  "scope": "Internally authored synthetic regression fixtures; no hardware, independent lab or held-out benchmark.",
+  "baselineDefinition": "Numeric software range, required provider presence, and combined declared tool/workpiece mass versus ceiling; missing numerical values return unknown. Evidence origin and installed-tool binding are unchecked.",
+  "baseline": {
+    "correct": 11,
+    "total": 13,
+    "matrix": {
+      "eligible": {
+        "eligible": 5,
+        "incompatible": 0,
+        "unknown": 0
+      },
+      "incompatible": {
+        "eligible": 0,
+        "incompatible": 4,
+        "unknown": 0
+      },
+      "unknown": {
+        "eligible": 2,
+        "incompatible": 0,
+        "unknown": 2
+      }
+    },
+    "falseApprovalsOnKnownIncompatible": 0,
+    "falseRefusalsOnKnownEligible": 0,
+    "approvalsOnUnknown": 2,
+    "unknownOnKnown": 0
+  },
+  "resolver": {
+    "correct": 13,
+    "total": 13,
+    "matrix": {
+      "eligible": {
+        "eligible": 5,
+        "incompatible": 0,
+        "unknown": 0
+      },
+      "incompatible": {
+        "eligible": 0,
+        "incompatible": 4,
+        "unknown": 0
+      },
+      "unknown": {
+        "eligible": 0,
+        "incompatible": 0,
+        "unknown": 4
+      }
+    },
+    "falseApprovalsOnKnownIncompatible": 0,
+    "falseRefusalsOnKnownEligible": 0,
+    "approvalsOnUnknown": 0,
+    "unknownOnKnown": 0
+  },
+  "cases": [
+    {
+      "id": "sort-on-gripper",
+      "expected": "eligible",
+      "baseline": "eligible",
+      "resolver": "eligible",
+      "diagnostics": []
+    },
+    {
+      "id": "sort-on-slide",
+      "expected": "eligible",
+      "baseline": "eligible",
+      "resolver": "eligible",
+      "diagnostics": []
+    },
+    {
+      "id": "observe-with-unverified-tool",
+      "expected": "eligible",
+      "baseline": "eligible",
+      "resolver": "eligible",
+      "diagnostics": []
+    },
+    {
+      "id": "light-gripper",
+      "expected": "eligible",
+      "baseline": "eligible",
+      "resolver": "eligible",
+      "diagnostics": []
+    },
+    {
+      "id": "heavy-gripper",
+      "expected": "incompatible",
+      "baseline": "incompatible",
+      "resolver": "incompatible",
+      "diagnostics": [
+        {
+          "id": "load",
+          "status": "incompatible"
+        }
+      ]
+    },
+    {
+      "id": "missing-reader",
+      "expected": "incompatible",
+      "baseline": "incompatible",
+      "resolver": "incompatible",
+      "diagnostics": [
+        {
+          "id": "capability:read-color",
+          "status": "missing"
+        }
+      ]
+    },
+    {
+      "id": "excluded-software-version",
+      "expected": "incompatible",
+      "baseline": "incompatible",
+      "resolver": "incompatible",
+      "diagnostics": [
+        {
+          "id": "software:scene-core",
+          "status": "incompatible"
+        }
+      ]
+    },
+    {
+      "id": "declared-only",
+      "expected": "unknown",
+      "baseline": "eligible",
+      "resolver": "unknown",
+      "diagnostics": [
+        {
+          "id": "load",
+          "status": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "previous-gripper-evidence",
+      "expected": "unknown",
+      "baseline": "eligible",
+      "resolver": "unknown",
+      "diagnostics": [
+        {
+          "id": "load",
+          "status": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "missing-load-ceiling",
+      "expected": "unknown",
+      "baseline": "unknown",
+      "resolver": "unknown",
+      "diagnostics": [
+        {
+          "id": "load",
+          "status": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "exact-load-boundary",
+      "expected": "eligible",
+      "baseline": "eligible",
+      "resolver": "eligible",
+      "diagnostics": []
+    },
+    {
+      "id": "one-gram-over",
+      "expected": "incompatible",
+      "baseline": "incompatible",
+      "resolver": "incompatible",
+      "diagnostics": [
+        {
+          "id": "load",
+          "status": "incompatible"
+        }
+      ]
+    },
+    {
+      "id": "unknown-tool-mass",
+      "expected": "unknown",
+      "baseline": "unknown",
+      "resolver": "unknown",
+      "diagnostics": [
+        {
+          "id": "load",
+          "status": "unverified"
+        }
+      ]
+    }
+  ]
+}

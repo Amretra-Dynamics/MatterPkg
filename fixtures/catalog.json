@@ -1,0 +1,284 @@
+{
+  "packages": [
+    {
+      "id": "block-sort",
+      "version": "1.0.0",
+      "software": {
+        "scene-core": {
+          "min": "1.0.0",
+          "before": "2.0.0"
+        }
+      },
+      "requires": [
+        "read-color",
+        "transfer-block"
+      ],
+      "maxItemG": 100,
+      "recipe": {
+        "from": "tray",
+        "steps": [
+          {
+            "op": "read",
+            "field": "color"
+          },
+          {
+            "op": "route",
+            "by": {
+              "red": "red-bin",
+              "blue": "blue-bin"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "color-count",
+      "version": "1.0.0",
+      "software": {
+        "scene-core": {
+          "min": "1.0.0",
+          "before": "2.0.0"
+        }
+      },
+      "requires": [
+        "read-color"
+      ],
+      "recipe": {
+        "from": "tray",
+        "steps": [
+          {
+            "op": "read",
+            "field": "color"
+          },
+          {
+            "op": "count"
+          }
+        ]
+      }
+    },
+    {
+      "id": "load-transfer",
+      "version": "1.0.0",
+      "software": {
+        "scene-core": {
+          "min": "1.0.0",
+          "before": "2.0.0"
+        }
+      },
+      "requires": [
+        "transfer-block"
+      ],
+      "maxItemG": 4000,
+      "recipe": {
+        "from": "tray",
+        "steps": [
+          {
+            "op": "move",
+            "to": "destination"
+          }
+        ]
+      }
+    }
+  ],
+  "profiles": [
+    {
+      "id": "bench-gripper",
+      "mode": "fixture",
+      "software": {
+        "scene-core": "1.2.0"
+      },
+      "providers": {
+        "read-color": "synthetic-color-reader",
+        "transfer-block": "grip-transfer"
+      },
+      "tool": {
+        "id": "bench-jaw",
+        "massG": 40
+      },
+      "limit": {
+        "maxTotalG": 190,
+        "toolId": "bench-jaw",
+        "mode": "fixture",
+        "source": "bench-load-fixture",
+        "verified": true
+      },
+      "adapters": {
+        "grip-transfer": {
+          "kind": "pick-place"
+        }
+      }
+    },
+    {
+      "id": "slide-table",
+      "mode": "fixture",
+      "software": {
+        "scene-core": "1.2.0"
+      },
+      "providers": {
+        "read-color": "synthetic-color-reader",
+        "transfer-block": "slide-transfer"
+      },
+      "tool": {
+        "id": "table-fixture",
+        "massG": 0
+      },
+      "limit": {
+        "maxTotalG": 120,
+        "toolId": "table-fixture",
+        "mode": "fixture",
+        "source": "slide-load-fixture",
+        "verified": true
+      },
+      "adapters": {
+        "slide-transfer": {
+          "kind": "slide"
+        }
+      }
+    },
+    {
+      "id": "lab-prototype",
+      "mode": "fixture",
+      "software": {
+        "scene-core": "1.2.0"
+      },
+      "providers": {
+        "read-color": "synthetic-color-reader",
+        "transfer-block": "prototype-transfer"
+      },
+      "tool": {
+        "id": "prototype-jaw",
+        "massG": 40
+      },
+      "limit": {
+        "maxTotalG": 190,
+        "toolId": "prototype-jaw",
+        "mode": "fixture",
+        "source": "unverified-author-declaration",
+        "verified": false
+      },
+      "adapters": {
+        "prototype-transfer": {
+          "kind": "pick-place"
+        }
+      }
+    },
+    {
+      "id": "cell-light-tool",
+      "mode": "fixture",
+      "software": {
+        "scene-core": "1.2.0"
+      },
+      "providers": {
+        "read-color": "synthetic-color-reader",
+        "transfer-block": "grip-transfer"
+      },
+      "tool": {
+        "id": "light-jaw",
+        "massG": 500
+      },
+      "limit": {
+        "maxTotalG": 5000,
+        "toolId": "light-jaw",
+        "mode": "fixture",
+        "source": "illustrative-5kg-ceiling-light",
+        "verified": true
+      },
+      "adapters": {
+        "grip-transfer": {
+          "kind": "pick-place"
+        }
+      }
+    },
+    {
+      "id": "cell-heavy-tool",
+      "mode": "fixture",
+      "software": {
+        "scene-core": "1.2.0"
+      },
+      "providers": {
+        "read-color": "synthetic-color-reader",
+        "transfer-block": "grip-transfer"
+      },
+      "tool": {
+        "id": "heavy-jaw",
+        "massG": 1500
+      },
+      "limit": {
+        "maxTotalG": 5000,
+        "toolId": "heavy-jaw",
+        "mode": "fixture",
+        "source": "illustrative-5kg-ceiling-heavy",
+        "verified": true
+      },
+      "adapters": {
+        "grip-transfer": {
+          "kind": "pick-place"
+        }
+      }
+    },
+    {
+      "id": "cell-old-evidence",
+      "mode": "fixture",
+      "software": {
+        "scene-core": "1.2.0"
+      },
+      "providers": {
+        "read-color": "synthetic-color-reader",
+        "transfer-block": "grip-transfer"
+      },
+      "tool": {
+        "id": "new-jaw",
+        "massG": 600
+      },
+      "limit": {
+        "maxTotalG": 5000,
+        "toolId": "light-jaw",
+        "mode": "fixture",
+        "source": "illustrative-5kg-ceiling-light",
+        "verified": true
+      },
+      "adapters": {
+        "grip-transfer": {
+          "kind": "pick-place"
+        }
+      }
+    }
+  ],
+  "scene": {
+    "bins": [
+      "tray",
+      "red-bin",
+      "blue-bin"
+    ],
+    "objects": [
+      {
+        "id": "R1",
+        "color": "red",
+        "massG": 100,
+        "location": "tray"
+      },
+      {
+        "id": "B1",
+        "color": "blue",
+        "massG": 100,
+        "location": "tray"
+      }
+    ]
+  },
+  "scenes": {
+    "load-transfer": {
+      "bins": [
+        "tray",
+        "destination"
+      ],
+      "objects": [
+        {
+          "id": "P1",
+          "color": "gray",
+          "massG": 4000,
+          "location": "tray"
+        }
+      ]
+    }
+  }
+}
