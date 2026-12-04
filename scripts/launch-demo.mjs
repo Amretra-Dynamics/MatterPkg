@@ -10,7 +10,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import { launch } from '../src/launcher.mjs';
-import { sendObserveRequest, sendPlaceRequest } from '../src/exchange.mjs';
+import { sendObserveRequest, sendPlaceRequest, sendWhenReady } from '../src/exchange.mjs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { existsSync } from 'node:fs';
@@ -86,18 +86,18 @@ await waitForSocket(PLACE_SOCKET);
 
 // 4a. Observation request to the Inspect worker.
 console.log('--- Observation request ---');
-const observation = await sendObserveRequest(INSPECT_SOCKET, {
+const observation = await sendWhenReady(INSPECT_SOCKET, () => sendObserveRequest(INSPECT_SOCKET, {
   type:      'observe',
   objectId:  'block-R1',
   missionId: 'demo-mission',
   workerId:  'inspect-1',
-});
+}));
 console.log('Response:', JSON.stringify(observation, null, 2));
 console.log();
 
 // 5a. Place request (massG 100, maxMassG 150) — should succeed.
 console.log('--- Place request (massG 100, maxMassG 150) ---');
-const receipt = await sendPlaceRequest(PLACE_SOCKET, {
+const receipt = await sendWhenReady(PLACE_SOCKET, () => sendPlaceRequest(PLACE_SOCKET, {
   type:           'place',
   objectId:       'block-R1',
   destination:    observation.binChoice ?? 'red-bin',
@@ -107,7 +107,7 @@ const receipt = await sendPlaceRequest(PLACE_SOCKET, {
   operationKey:   'op-demo-1',
   massG:          100,
   maxMassG:       150,
-});
+}));
 console.log('Response:', JSON.stringify(receipt, null, 2));
 console.log();
 
@@ -136,7 +136,7 @@ await waitForSocket(PLACE_SOCKET);
 
 // 6. Place request with massG 137, maxMassG 120 — should be refused.
 console.log('--- Place request (massG 137, maxMassG 120) —- expecting refusal ---');
-const refusal = await sendPlaceRequest(PLACE_SOCKET, {
+const refusal = await sendWhenReady(PLACE_SOCKET, () => sendPlaceRequest(PLACE_SOCKET, {
   type:           'place',
   objectId:       'block-B1',
   destination:    'blue-bin',
@@ -146,7 +146,7 @@ const refusal = await sendPlaceRequest(PLACE_SOCKET, {
   operationKey:   'op-demo-2',
   massG:          137,
   maxMassG:       120,
-});
+}));
 console.log('Response:', JSON.stringify(refusal, null, 2));
 console.log();
 

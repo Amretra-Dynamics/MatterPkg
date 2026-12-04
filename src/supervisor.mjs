@@ -14,7 +14,6 @@
 
 import os from 'node:os';
 import path from 'node:path';
-import { existsSync } from 'node:fs';
 
 import {
   createMission,
@@ -44,6 +43,7 @@ import { launch, loadPackage } from './launcher.mjs';
 import {
   sendObserveRequest,
   sendPlaceRequest,
+  sendWhenReady,
   exchangeEnvelope,
   recordObservation  as missionRecordObservation,
 } from './exchange.mjs';
@@ -58,37 +58,6 @@ import {
 function makeSocketPath(label) {
   const rand = Math.floor(Math.random() * 0xfffff).toString(16).padStart(5, '0');
   return path.join(os.tmpdir(), `matterpkg-${label}-${Date.now()}-${rand}.sock`);
-}
-
-/**
- * Poll until the socket file at `socketPath` exists (the binary has called
- * bind and is ready to accept), up to `timeoutMs`.
- *
- * We check for the socket file rather than attempting a connection because
- * both the Inspect and Place binaries handle exactly one connection per
- * invocation.  An actual connect/destroy probe would consume that slot before
- * the real request is sent.
- *
- * @param {string} socketPath
- * @param {number} [timeoutMs=3000]
- * @returns {Promise<void>}
- */
-function waitForSocket(socketPath, timeoutMs = 3000) {
-  return new Promise((resolve, reject) => {
-    const start = Date.now();
-    function attempt() {
-      if (existsSync(socketPath)) {
-        resolve();
-        return;
-      }
-      if (Date.now() - start >= timeoutMs) {
-        reject(new Error(`Socket file never appeared after ${timeoutMs} ms: ${socketPath}`));
-        return;
-      }
-      setTimeout(attempt, 10);
-    }
-    attempt();
-  });
 }
 
 /**
@@ -242,7 +211,6 @@ export async function runBatch(options) {
       missionId,
     });
 
-    await waitForSocket(inspSocketPath);
 
     const observeRequest = exchangeEnvelope(inspectWorker, {
       type:      'observe',
@@ -251,7 +219,7 @@ export async function runBatch(options) {
       workerId:  inspectWorkerId,
     });
 
-    const observation = await sendObserveRequest(inspSocketPath, observeRequest);
+    const observation = await sendWhenReady(inspSocketPath, () => sendObserveRequest(inspSocketPath, observeRequest));
 
     // Wait for inspect to exit cleanly.
     await inspHandle.waitForExit();
@@ -321,7 +289,6 @@ export async function runBatch(options) {
       missionId,
     });
 
-    await waitForSocket(plcSocketPath);
 
     const placeRequest = exchangeEnvelope(placeWorker, {
       type:            'place',
@@ -335,7 +302,7 @@ export async function runBatch(options) {
       maxMassG:        placeRobot.maxMassG,
     });
 
-    const placeResponse = await sendPlaceRequest(plcSocketPath, placeRequest);
+    const placeResponse = await sendWhenReady(plcSocketPath, () => sendPlaceRequest(plcSocketPath, placeRequest));
     dispatchCount += 1;
 
     // ── 4e. Interrupt branch ──────────────────────────────────────────────────

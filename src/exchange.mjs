@@ -76,6 +76,30 @@ function socketRoundTrip(socketPath, payload, timeoutMs) {
 // ── Exported functions ────────────────────────────────────────────────────────
 
 /**
+ * Wait until the native app is accepting connections.
+ *
+ * The apps bind() the socket file and only then listen(), and they accept exactly one
+ * connection, so the file's existence does not mean the app is ready, and a probe
+ * connection would use up the accept. A refused connect transfers no bytes and does not
+ * consume the accept, so `send` is retried on ECONNREFUSED (and ENOENT) only. Any other
+ * error, including a response that arrived, is returned immediately.
+ */
+export async function sendWhenReady(socketPath, send, timeoutMs = 5000) {
+  const start = Date.now();
+  for (;;) {
+    try {
+      return await send();
+    } catch (err) {
+      const notReady = err?.code === 'ECONNREFUSED' || err?.code === 'ENOENT';
+      if (!notReady || Date.now() - start >= timeoutMs) {
+        throw notReady ? new Error(`app never accepted a connection on ${socketPath}: ${err.code}`) : err;
+      }
+      await new Promise(r => setTimeout(r, 10));
+    }
+  }
+}
+
+/**
  * Send an observation request to the Inspect worker at `socketPath`.
  *
  * The request must carry `{ type: 'observe', objectId, missionId, workerId }`.

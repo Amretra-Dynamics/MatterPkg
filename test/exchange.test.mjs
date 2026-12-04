@@ -284,3 +284,34 @@ test('sendPlaceRequest throws on timeout', async () => {
     await unlink(sockPath).catch(() => {});
   }
 });
+
+// ── sendWhenReady: a bound-but-not-yet-listening app must not abort the mission ──
+
+test('sendWhenReady retries a refused connection until the app is listening, then sends once', async () => {
+  const { sendWhenReady } = await import('../src/exchange.mjs');
+  const net = await import('node:net');
+  const { mkdtempSync } = await import('node:fs');
+  const os = await import('node:os');
+  const sock = (await import('node:path')).join(mkdtempSync((await import('node:path')).join(os.tmpdir(), 'rdy-')), 'a.sock');
+  let accepted = 0;
+  // Bind first (the file exists), listen only later: connects are refused in between.
+  const server = net.createServer(c => { accepted++; c.end(JSON.stringify({ type: 'observation', ok: true }) + '\n'); });
+  setTimeout(() => server.listen(sock), 120);
+  const res = await sendWhenReady(sock, () => sendObserveRequest(sock, { type: 'observe' }, { timeoutMs: 1000 }), 3000);
+  assert.equal(res.ok, true);
+  assert.equal(accepted, 1);
+  server.close();
+});
+
+test('sendWhenReady does not retry errors other than a refused connection', async () => {
+  const { sendWhenReady } = await import('../src/exchange.mjs');
+  let calls = 0;
+  await assert.rejects(sendWhenReady('/x', async () => { calls++; throw new Error('bad payload'); }, 1000), /bad payload/);
+  assert.equal(calls, 1);
+});
+
+test('sendWhenReady gives up with a clear error when the app never accepts', async () => {
+  const { sendWhenReady } = await import('../src/exchange.mjs');
+  const err = Object.assign(new Error('refused'), { code: 'ECONNREFUSED' });
+  await assert.rejects(sendWhenReady('/never.sock', async () => { throw err; }, 80), /never accepted a connection/);
+});

@@ -9,7 +9,7 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import test, { before, after } from 'node:test';
+import test, { before, after, afterEach } from 'node:test';
 import assert from 'node:assert/strict';
 import { Workcell } from '../src/harness.mjs';
 import { buildCheckpoint, runBlock2, collect, deviceCommands, MISSION_ID } from '../src/experiment.mjs';
@@ -25,6 +25,8 @@ before(async () => {
 }, { timeout: 60_000 });
 
 after(async () => { await wc.cleanup(); });
+// A failing test must not leave robot processes running for the tests after it.
+afterEach(async () => { await wc.cleanup({ keep: true }); });
 
 const reset = () => wc.cleanup({ keep: true });
 const block2 = c => c.scene.blocks.find(b => b.objectId === 'block-2');

@@ -20,7 +20,7 @@
 
 import os from 'node:os';
 import path from 'node:path';
-import { mkdirSync, existsSync } from 'node:fs';
+import { mkdirSync } from 'node:fs';
 import { randomUUID } from 'node:crypto';
 
 import {
@@ -32,7 +32,7 @@ import { robotSnapshot } from './status.mjs';
 import { logicalOperationKey } from './mission.mjs';
 import { checkRoute } from './route.mjs';
 import { launch, loadPackage, verifyPackageArtifact } from './launcher.mjs';
-import { sendObserveRequest, sendPlaceRequest } from './exchange.mjs';
+import { sendObserveRequest, sendPlaceRequest, sendWhenReady } from './exchange.mjs';
 import { admitPlacement } from './admission.mjs';
 import { decideRecovery } from './frankenstein.mjs';
 import { openScene, closeScene, senseBlock, submitCommand, fenceObject, SceneError } from './scene.mjs';
@@ -42,18 +42,6 @@ const PLATFORM = { os: 'linux', arch: 'x86-64' };
 
 function socketPathFor(label) {
   return path.join(os.tmpdir(), `matterpkg-app-${label}-${process.pid}-${randomUUID().slice(0, 8)}.sock`);
-}
-
-function waitForSocket(socketPath, timeoutMs = 3000) {
-  return new Promise((resolve, reject) => {
-    const start = Date.now();
-    const poll = () => {
-      if (existsSync(socketPath)) return resolve();
-      if (Date.now() - start >= timeoutMs) return reject(new Error(`socket never appeared: ${socketPath}`));
-      setTimeout(poll, 10);
-    };
-    poll();
-  });
 }
 
 /**
@@ -334,8 +322,7 @@ export class RobotRuntime {
       packageJsonPath: inst.packageJsonPath, packageRoot: inst.dir, ...PLATFORM, socketPath, workerId, missionId,
     });
     try {
-      await waitForSocket(socketPath);
-      const response = await send(socketPath, workerId);
+      const response = await sendWhenReady(socketPath, () => send(socketPath, workerId));
       await handle.waitForExit();
       return {
         response,
